@@ -11,7 +11,7 @@ inet 10.128.0.3/32 metric 100 scope global dynamic ens4
 34.9.130.37
 ```
 
-**Answer:** TODO
+**Answer:** Private IP: 10.128.0.3, Public IP: 34.9.130.37. The difference is a private IP address is within my Google network and only the server knows about it, but with a public IP anyone can see it.
 
 ## 2. Default gateway
 
@@ -23,7 +23,7 @@ default via 10.128.0.1 dev ens4 proto dhcp src 10.128.0.3 metric 100
 169.254.169.254 via 10.128.0.1 dev ens4 proto dhcp src 10.128.0.3 metric 100
 ```
 
-**Answer:** TODO
+**Answer:** The default gateway is 10.128.0.1. The gateway helps when a server wants to reach something that isn't in its own network.
 
 ## 3. DNS resolver
 
@@ -35,7 +35,7 @@ Current DNS Server: 169.254.169.254
 nameserver 127.0.0.53
 ```
 
-**Answer:** TODO
+**Answer:** Applications rely on the local stub resolver located at 127.0.0.53, which then passes requests to Google's resolver at 169.254.169.254. The stub setting resides inside /etc/resolv.conf, while systemd-resolved handles the upstream DNS provided through DHCP, as seen in /etc/systemd/resolved.conf.
 
 ## 4. dig google.com
 
@@ -54,7 +54,7 @@ google.com.   300   IN   A   74.125.69.139
 ;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
 ```
 
-**Answer:** TODO
+**Answer:** The TTL is 300 seconds, and the lookup time is 14 ms.
 
 ## 5. Listening ports
 
@@ -67,7 +67,7 @@ LISTEN  127.0.0.53%lo:53    users:(("systemd-resolve",pid=193))
 LISTEN  [::]:22             users:(("sshd",pid=1008),("systemd",pid=1))
 ```
 
-**Answer:** TODO
+**Answer:** Port 22 (SSH) is owned by sshd (pid 1008). Port 53 (DNS) is owned by systemd-resolved (pid 193).
 
 ## 6. Path to 1.1.1.1
 
@@ -82,7 +82,7 @@ HOST: netcheck-vm       Loss%  Snt  Last  Avg   Best  Wrst  StDev
 5.|-- one.one.one.one   0.0%   10   11.5  11.4  11.2  11.8   0.2
 ```
 
-**Answer:** TODO
+**Answer:** There are 5 hops, and latency jumps at hop 1. After that it stays flat at about 11 ms, with 0% loss.
 
 ## 7. curl timing for https://www.github.com
 
@@ -96,7 +96,9 @@ TTFB:    0.239864s
 Total:   0.240004s
 ```
 
-**Answer:** TODO
+**Answer:** Command: curl -s -o /dev/null -w "DNS:     %{time_namelookup}s\nConnect: %{time_connect}s\nTLS:     %{time_appconnect}s\nTTFB:    %{time_starttransfer}s\nTotal:   %{time_total}s\n" https://www.github.com
+
+
 
 ## 8. CPU load, memory and disk
 
@@ -110,9 +112,8 @@ Mem:           952Mi   343Mi   394Mi   988Ki   323Mi       609Mi
 Swap:          0B      0B      0B
 Filesystem     Size  Used  Avail  Use%  Mounted on
 /dev/root      19G   3.1G  16G    17%   /
-```
 
-**Answer:** TODO
+**Answer:** CPU load: 0.00, 0.00, 0.00, the average over the last 1, 5 and 15 minutes, with 2 CPUs (nproc). Free memory is 609 MiB available from an overall total of 952 MiB. Free disk space: 16 GB available out of 19 GB (17% used).
 
 ## 9. System logs
 
@@ -129,8 +130,9 @@ Dec 07 04:05:52 netcheck-vm sshd-session[1065]: Accepted publickey for josiah fr
 
 (Home IP replaced with x.x.x.x.)
 
-**Answer:** TODO
+**Answer:** 1. /var/log is the traditional folder of log files. Important ones: syslog (general system messages), auth.log (logins and sudo use), kern.log (the kernel) and dpkg.log (package installs).
+2. The systemd journal (stored in /var/log/journal) is a central log for every service, read with the journalctl command. The last 50 SSH lines: `sudo journalctl -u ssh -n 50 --no-pager`
 
 ## 10. Refused vs. timed out
 
-**Answer:** TODO
+**Answer:** With refused, the server will immediately say no, but if it's timed out there won't be a response.
