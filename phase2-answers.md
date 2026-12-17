@@ -112,6 +112,7 @@ Mem:           952Mi   343Mi   394Mi   988Ki   323Mi       609Mi
 Swap:          0B      0B      0B
 Filesystem     Size  Used  Avail  Use%  Mounted on
 /dev/root      19G   3.1G  16G    17%   /
+```
 
 **Answer:** CPU load: 0.00, 0.00, 0.00, the average over the last 1, 5 and 15 minutes, with 2 CPUs (nproc). Free memory is 609 MiB available from an overall total of 952 MiB. Free disk space: 16 GB available out of 19 GB (17% used).
 
